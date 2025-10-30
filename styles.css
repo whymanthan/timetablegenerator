@@ -1,0 +1,133 @@
+/* Typography and base */
+:root {
+  --bg: #ffffff;
+  --fg: #0a0a0a;
+  --muted: #6e6e6e;
+  --line: #e6e6e6;
+  --panel: #f7f7f7;
+  --shadow: 0 1px 2px rgba(0,0,0,0.04), 0 6px 24px rgba(0,0,0,0.06);
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color: var(--fg);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  height: 1px; width: 1px;
+  overflow: hidden; clip: rect(1px, 1px, 1px, 1px);
+  white-space: nowrap;
+}
+
+/* Layout */
+.app-header, .app-footer {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.app-header h1 {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.header-actions { display: flex; gap: 10px; align-items: center; }
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px 40px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.controls, .subjects, .timetable {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.controls { padding: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; flex: 0 0 320px; }
+.controls .actions { grid-column: 1 / -1; display: flex; gap: 10px; }
+.controls label { font-size: 12px; color: var(--muted); display: block; margin-bottom: 6px; }
+.controls input, .controls select { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.controls .muted { color: var(--muted); font-size: 12px; }
+
+.subjects { padding: 16px; align-self: stretch; flex: 1 1 calc(100% - 344px); }
+.subjects h2 { margin: 0 0 12px; font-size: 16px; font-weight: 600; }
+.subject-input { display: flex; gap: 8px; margin-bottom: 12px; }
+.subject-input input { flex: 1; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+
+.subject-list { display: grid; gap: 8px; }
+.subject-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.subject-item label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.subject-item .pill { font-size: 12px; color: var(--muted); padding: 2px 8px; border: 1px solid var(--line); border-radius: 999px; }
+
+.timetable { padding: 16px; align-self: stretch; flex: 1 1 calc(100% - 344px); }
+.timetable h2 { margin: 0 0 12px; font-size: 16px; font-weight: 600; }
+.hint { color: var(--muted); font-size: 12px; margin-top: 10px; }
+
+.grid { width: 100%; overflow: auto; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.grid table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.grid th, .grid td { border: 1px solid var(--line); padding: 10px; text-align: center; vertical-align: middle; }
+.grid thead th { background: #fafafa; font-weight: 600; }
+.grid td { cursor: pointer; min-height: 54px; }
+.grid td.empty { color: var(--muted); }
+.grid td.active { outline: 2px solid #000; outline-offset: -2px; }
+.grid td.break, .grid th.break { background: #f5f5f5; color: var(--muted); font-style: italic; cursor: default; }
+
+.time-label { color: var(--muted); font-size: 12px; display: block; margin-top: 6px; }
+
+.app-footer { color: var(--muted); text-align: center; }
+
+/* Buttons */
+.btn {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--fg);
+  padding: 10px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+.btn:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
+.btn:active { transform: translateY(0); }
+.btn-primary { border-color: #000; background: #000; color: #fff; }
+
+#importInput { display: inline-block; border: 1px solid var(--line); padding: 8px 10px; border-radius: 8px; background: #fff; }
+
+/* Responsive */
+@media (max-width: 900px) {
+  .controls { flex: 1 1 100%; }
+  .subjects { flex: 1 1 100%; }
+  .timetable { flex: 1 1 100%; }
+}
+
+/* Print */
+@media print {
+  .app-header, .controls, .subjects, .hint, .app-footer { display: none !important; }
+  .timetable { padding: 0; border: none; box-shadow: none; }
+  .grid { border: none; }
+  .grid th, .grid td { border: 1px solid #000; }
+}
+

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Interactive Timetable Generator</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="app-header" role="banner">
+        <h1>Timetable Generator</h1>
+        <div class="header-actions">
+            <button id="printBtn" class="btn" aria-label="Print or save as PDF">Print</button>
+            <a id="exportBtn" class="btn" download="timetable.json" aria-label="Export timetable as JSON">Export</a>
+            <input id="importInput" type="file" accept="application/json" aria-label="Import timetable JSON" />
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="controls" aria-labelledby="controls-title">
+            <h2 id="controls-title" class="visually-hidden">Controls</h2>
+            <div class="control-group">
+                <label for="days">Days</label>
+                <select id="days">
+                    <option value="5">Mon–Fri</option>
+                    <option value="6">Mon–Sat</option>
+                    <option value="7">Sun–Sat</option>
+                </select>
+            </div>
+            <div class="control-group">
+                <label for="periods">Periods / day</label>
+                <input id="periods" type="number" min="1" max="12" value="6" />
+            </div>
+            <div class="control-group">
+                <label for="periodLength">Period length (min)</label>
+                <input id="periodLength" type="number" min="15" max="180" value="60" />
+            </div>
+            <div class="control-group">
+                <label for="startTime">Start time</label>
+                <input id="startTime" type="time" value="09:00" />
+            </div>
+            <div class="control-group" style="grid-column: 1 / -1; display:flex; align-items:center; gap:12px; flex-wrap: wrap;">
+                <label for="breakEnable" style="margin:0;">Break</label>
+                <input id="breakEnable" type="checkbox" aria-label="Enable break period" />
+                <label for="breakAfter" style="margin:0;">after period</label>
+                <select id="breakAfter" aria-label="Break after period"></select>
+                <label for="breakLength" style="margin:0;">length (min)</label>
+                <input id="breakLength" type="number" min="5" max="180" value="20" style="width:100px;" />
+                <span id="breakTimePreview" class="muted"></span>
+            </div>
+            <div class="control-group actions">
+                <button id="generateBtn" class="btn btn-primary">Generate</button>
+                <button id="clearBtn" class="btn" aria-label="Clear timetable">Clear</button>
+            </div>
+        </section>
+
+        <section class="subjects" aria-labelledby="subjects-title">
+            <h2 id="subjects-title">Subjects</h2>
+            <div class="subject-input">
+                <input id="newSubject" type="text" placeholder="Add a subject" aria-label="New subject name" />
+                <button id="addSubjectBtn" class="btn" aria-label="Add subject">Add</button>
+            </div>
+            <div id="subjectList" class="subject-list" role="list"></div>
+        </section>
+
+        <section class="timetable" aria-labelledby="timetable-title">
+            <h2 id="timetable-title">Timetable</h2>
+            <div id="grid" class="grid" role="grid" aria-label="Generated timetable"></div>
+            <p class="hint">Tip: Click a cell to cycle through subjects. Right-click to clear. Data is saved locally.</p>
+        </section>
+    </main>
+
+    <footer class="app-footer" role="contentinfo">
+        <small>Minimal, elegant, and printable. No colors, just clarity.</small>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
